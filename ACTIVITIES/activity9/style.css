@@ -1,0 +1,86 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+h2 {
+    color: #1a73e8;
+    margin-bottom: 0.5rem;
+}
+
+button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px; /* Rounded pill style */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #1557b0;
+    transform: translateY(-2px);
+}
+
+#output-box {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+#demo {
+    color: #202124;
+    font-size: 1.05rem;
+    line-height: 1.6; /* spacing for long text */
+    font-style: italic;
+    margin: 0;
+    white-space: pre-line; /* Respects line breaks if you add them */
+}
+
+nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #38bdf8; /* Using your blue accent color */
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.5);
+    transition: all 0.3s ease;
+}
+
+.logo a:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+/* Hide the empty toggle switch container since it has no styles yet */
+.nav-right {
+    display: none;
+}

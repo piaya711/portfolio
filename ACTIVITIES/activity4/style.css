@@ -1,0 +1,115 @@
+/* style.css */
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Your background image with a slight dark overlay for better glass effect */
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('the note book.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.glass-container {
+    width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="text"], 
+input[type="number"], 
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+}
+
+input[type="submit"], 
+button[type="reset"] {
+    cursor: pointer;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    background: #fff;
+    color: #333;
+}
+
+button[type="reset"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid white;
+}
+
+input[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* visibility of the text inside the dropdown menu */
+select option {
+    background-color: #333; /* Dark background so white text is visible */
+    color: white;           /* Ensures text stays white */
+}
+
+/* Optional: Improve the look of the dropdown when clicked */
+select:focus {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Navigation Styling to pin "back" to the corner */
+nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #38bdf8; /* Using your blue accent color */
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.5);
+    transition: all 0.3s ease;
+}
+
+.logo a:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+/* Hide the empty toggle switch container since it has no styles yet */
+.nav-right {
+    display: none;
+}

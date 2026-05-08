@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 11 - Loops</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+    <div class="logo">
+        <a href="../../index.html#projects">back.</a>
+    </div>
+</nav>
+
+    <div class="container">
+        <div class="box">
+            <h3>For Loop</h3>
+            <label>Enter number:</label>
+            <input type="number" id="forNum">
+            <label>Enter text:</label>
+            <input type="text" id="forText">
+            <div class="buttons">
+                <button class="show" onclick="runFor()">Show</button>
+                <button class="clear" onclick="clearBox('for')">Clear</button>
+            </div>
+            <div id="forDisplay" class="display"></div>
+        </div>
+
+        <div class="box">
+            <h3>While Loop</h3>
+            <label>Enter number:</label>
+            <input type="number" id="whileNum">
+            <label>Enter text:</label>
+            <input type="text" id="whileText">
+            <div class="buttons">
+                <button class="show" onclick="runWhile()">Show</button>
+                <button class="clear" onclick="clearBox('while')">Clear</button>
+            </div>
+            <div id="whileDisplay" class="display"></div>
+        </div>
+
+        <div class="box">
+            <h3>Do-While Loop</h3>
+            <label>Enter number:</label>
+            <input type="number" id="doNum">
+            <label>Enter text:</label>
+            <input type="text" id="doText">
+            <div class="buttons">
+                <button class="show" onclick="runDoWhile()">Show</button>
+                <button class="clear" onclick="clearBox('do')">Clear</button>
+            </div>
+            <div id="doDisplay" class="display"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

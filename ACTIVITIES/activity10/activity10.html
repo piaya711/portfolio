@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity 10 - Arithmetic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <nav>
+    <div class="logo">
+        <a href="../../index.html#projects">back.</a>
+    </div>
+</nav>
+
+    <div class="container">
+        <h2>Arithmetic Operators</h2>
+        <form id="sumForm">
+            <div class="input-group">
+                <label for="num1">Number 1:</label>
+                <input type="number" id="num1" placeholder="0">
+            </div>
+
+            <div class="input-group">
+                <label for="num2">Number 2:</label>
+                <input type="number" id="num2" placeholder="0">
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-calc" onclick="calculate()">Calculate</button>
+                <button type="reset" class="btn-clear" onclick="clearFields()">Clear</button>
+            </div>
+        </form>
+
+        <div class="result-area">
+            <p id="sum">Result will appear here</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

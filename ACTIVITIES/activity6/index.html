@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamaha R-Series LEGO Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div id="nav">
+    <div class="logo">
+        <a href="../../index.html#projects" style="text-decoration: none; color: inherit;">R-SERIES(back)</a>
+    </div>
+    <div class="nav-links">
+        <a href="home.html" target="mainframe">HOME</a>
+        <a href="products.html" target="mainframe">PRODUCTS</a>
+        <a href="about.html" target="mainframe">ABOUT US</a>
+    </div>
+</div>
+
+    <div class="main">
+        <iframe src="home.html" name="mainframe" class="fade-in"></iframe>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 BAI Systems Solutions. All rights reserved.</p>
+    </div>
+
+    <script>
+        const iframe = document.querySelector('iframe');
+        const links = document.querySelectorAll('.nav-links a');
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                
+                iframe.classList.remove('fade-in');
+                void iframe.offsetWidth;
+                iframe.classList.add('fade-in');
+            });
+        });
+    </script>
+
+</body>
+</html>
+

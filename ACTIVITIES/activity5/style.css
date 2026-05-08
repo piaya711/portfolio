@@ -1,0 +1,82 @@
+/* Removes default gaps around the page */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+/* Adds space inside the header and centers text */
+.header {
+    background: #222;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+/* the menu links */
+.navbar {
+    background: #444;
+    padding: 10px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    display: inline-block;
+}
+
+/* Centers the main content and adds padding */
+.main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+}
+
+/* Styles the image box */
+.Contentimg {
+    background: #ddd;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+/*footer padding */
+.footer {
+    padding: 20px;
+    text-align: center;
+    background: #eee;
+    margin-top: 20px;
+}
+
+nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #38bdf8; /* Using your blue accent color */
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.5);
+    transition: all 0.3s ease;
+}
+
+.logo a:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+/* Hide the empty toggle switch container since it has no styles yet */
+.nav-right {
+    display: none;
+}

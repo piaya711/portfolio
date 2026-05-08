@@ -1,0 +1,1230 @@
+/* --- Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif; /* Recommended font for this look */
+}
+
+
+body, html {
+  height: 100%;
+  color: white;
+scroll-behavior: smooth;
+}
+
+
+/* --- The Main Background --- */
+.home-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden; /* Prevents video from spilling out */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This makes the video fill the screen without stretching */
+  z-index: -1; /* Pushes the video behind the text */
+}
+
+
+/* Optional Overlay to make the text pop, like in the reference */
+.home-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #101c32e6 0%, rgba(16, 28, 50, 0.4) 100%);
+  z-index: 1;
+}
+
+
+/* --- The Layout Container --- */
+.home-content {
+  display: grid;
+
+  /* Creates 3 columns: Text (left), Empty Space (center), Image (right) */
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px; /* Adjust based on your screen preference */
+  margin: 0 auto;
+  padding: 0 5%;
+  height: 100vh;
+  position: relative;
+  z-index: 10;
+}
+
+
+/* --- Text Group (Left Side) --- */
+.text-group {
+  grid-column: 1; /* Forces text to stay in the first column */
+  text-align: left;
+}
+
+
+.text-group h1 {
+  font-size: 3rem; /* Made slightly smaller so it doesn't bleed into center */
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+
+.text-group h2 {
+  font-weight: 300;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+
+.typing-text {
+  font-family: monospace; /* Monospace works best for typing effects */
+  font-size: 1.5rem;
+  color: var(--text-color);
+  width: 0;
+  overflow: hidden; /* Keeps text hidden until typed */
+  white-space: nowrap; /* Keeps text on one line */
+  border-right: 3px solid #facc15; /* The "Cursor" color */
+
+
+  /* The Animation:
+     typing = reveals text | blink = cursor effect */
+  animation:
+    typing 2s steps(28) infinite alternate,
+    blink 0.7s step-end infinite;
+}
+
+
+/* Reveal Text Effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 28ch; }
+}
+
+
+/* Blinking Cursor Effect */
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: #facc15; }
+}
+ 
+
+  .text-group p {
+  max-width: 450px;
+  font-size: 1.1rem;
+  transition: color 0.3s ease; /* mag add ani para sa light/dark mode transition */
+}
+
+
+/* --- Video Wrapper (Right Side Column) --- */
+.video-wrapper {
+  grid-column: 3; /* Keeps it in the third column of your grid */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 10;
+}
+
+
+.home-video-element {
+  width: 100%;
+  max-width: 350px; /* Same width as your previous image */
+  height: auto;
+  border-radius: 20px; /* Rounded corners to match your cards */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle glass border */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); /* Deep shadow for depth */
+
+ 
+  /* Ensures the video fits perfectly without distortion */
+  object-fit: cover;
+ 
+  /* Optional: keeps the video slightly "glassy" */
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+
+/* Hover effect to match your interactive theme */
+.home-video-element:hover {
+  transform: scale(1.05) translateY(-5px);
+  border-color: #facc15; /* Glows yellow on hover */
+}
+
+
+/* navbar nga styles */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+ transition: all 0.4s ease-in-out;
+  /* Keep it on top of the background video */
+  z-index: 1000;
+
+ 
+  /* design styles */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+}
+
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.nav-links a:active {
+  transform: scale(0.9); /* Shrinks slightly when pressed */
+  color: #facc15;
+}
+
+nav.scrolled {
+  padding: 10px 0; /* Shrinks the navbar height */
+  background: rgba(10, 10, 12, 0.95); /* Darker, more solid background */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.3); /* Adds a thin yellow glow line */
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #facc15;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%; /* Line slides out from under the text */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: 0.3s;
+  position: relative;
+}
+
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+
+/* --- Theme Toggle Button --- */
+:root {
+  --bg-color: #0f172a;
+  --text-color: #ffffff;
+  --nav-bg: rgba(15, 23, 42, 0.8);
+  --text-dim: #a0a0a0; /* para sa BSIT Student text */
+}
+
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg-color: #f8fafc;
+  --text-color: #0f172a;
+  --nav-bg: rgba(248, 250, 252, 0.8);
+  --text-dim: #475569; /* para sa BSIT Student text in light mode */
+}
+
+
+body {
+  background-color: #101c32e6;
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+}
+
+
+/* Style for your new button */
+.btn-theme {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+
+.btn-theme:hover {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+
+/* about section styles */
+/* image left side */
+.about-photo-wrapper {
+  position: relative;
+  display: inline-block;
+  padding: 20px;
+  perspective: 1000px;
+  margin-top: 50px;
+  margin-left: 50px;
+}
+
+
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  z-index: 2;
+  position: relative;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+
+.about-photo-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 85%;
+  height: 85%;
+  border: 4px solid var(--text-dim);
+  z-index: 1;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+}
+
+
+.about-name-tag {
+  position: absolute;
+  bottom: 40px;
+  right: -10px;
+  background: var(--text-color);
+  color: var(--bg-color);
+  padding: 8px 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  z-index: 3;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+  transform: rotate(2deg);
+}
+
+
+.about-photo-wrapper:hover .about-photo {
+  transform: translateZ(50px) scale(1.05);
+  filter: brightness(1.1);
+}
+
+
+.about-photo-wrapper:hover::before {
+  top: 15px;
+  left: 15px;
+  border-color: var(--accent);
+}
+
+
+/* --- About Text Side (The right Area) --- */
+.about-text-side {
+  padding-left: 50px; /* Space between the photo and the text */
+  max-width: 650px;
+  padding-top: 87px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+
+/* The "// ABOUT ME" label */
+.about-label {
+  font-family: monospace;
+  color: #facc15; /* Matches your typing cursor color */
+  font-size: 1rem;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+
+/* The Main Heading */
+.about-heading {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+
+/* The Accent Divider */
+.about-divider {
+  width: 60px;
+  height: 4px;
+  background: #facc15;
+  margin-bottom: 30px;
+  border-radius: 2px;
+}
+
+
+/* The Description Paragraph */
+.about-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+
+
+/* The CTA Link (View My Work) */
+.about-cta {
+  display: inline-block;
+  text-decoration: none;
+  color: #facc15;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border: 1px solid #facc15;
+  padding: 10px 25px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+
+.about-cta:hover {
+  background: #facc15;
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(250, 204, 21, 0.2);
+}
+
+
+.about-page-layout {
+  display: grid;
+
+  /* Photo takes 40%, Text takes 60% */
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 100px 10%;
+}
+
+
+/* --- About section sa Grid (Top Part Only) --- */
+.about-page-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 50px;
+  padding: 100px 10%;
+}
+
+
+/* --- Education Section (Full Width & Horizontal) --- */
+.edu-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.edu-content {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 180px;
+  
+}
+
+
+/* --- Education Section --- */
+.education-section {
+  
+  padding: 100px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #0a0a0c; /* Base dark background */
+}
+
+
+.edu-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+
+.edu-timeline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch; /* Forces all cards to be the same height */
+  gap: 30px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+
+/* Individual Card Container */
+.edu-item {
+  width: 32px;
+  display: flex; /* Helps stretch work correctly */
+}
+
+
+.edu-content {
+  background: rgba(255, 255, 255, 0.05); /* Glass opacity */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: all 0.5s ease;
+}
+
+
+/* Minimalist Window Header */
+.card-header {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 20px;
+}
+
+
+/* Image Wrapper */
+.edu-image {
+  width: 90%;
+  height: 180px;
+  margin: 15px auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+.edu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+
+/* Text Content Area */
+.edu-info {
+  padding: 25px;
+  text-align: left;
+  flex-grow: 1; /* Fills remaining space so bottom borders align */
+  display: flex;
+  flex-direction: column;
+}
+
+
+.edu-year {
+  color: #facc15;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+
+.edu-degree {
+  color: #ffffff;
+  margin: 10px 0 5px 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+
+.edu-school {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: auto; /* Keeps school name at the bottom */
+  padding-top: 15px;
+}
+
+
+/* Hover Effects (Glass Glow & Lift) */
+.edu-item:hover .edu-content {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-15px) rotateX(4deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+              0 0 20px rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.3);
+}
+
+
+.edu-item:hover .edu-image img {
+  transform: scale(1.1);
+}
+
+
+/* --- Experience Section (At the Bottom) --- */
+.experience-section {
+  background-color: #101c32e6; /* Your theme color */
+    padding-bottom: 300px;    /* This extends the color downwards */
+    margin-bottom: 0;
+}
+
+
+.exp-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: var(--text-color);
+  text-align: center;
+}
+
+
+.card-container {
+    display: flex;
+    flex-wrap: nowrap;      /* Prevents Vercel from dropping to a new line */
+    justify-content: center; 
+    align-items: center;
+    gap: 15px;              /* Slightly smaller gap to fit them all */
+    width: 100%;
+    max-width: 1100px;      /* Increased width */
+    margin: 0 auto;
+    padding: 40px 10px;
+}
+
+
+.experience-item {
+  flex: 0 1 150px;
+  background: rgba(255, 255, 255, 0.1); /* Brighter glass for dark mode */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  width: 160px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* Make images fit inside the card */
+.experience-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  /* Adds a tiny bit of pop to the icons */
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+
+.experience-item h3 {
+  color: #ffffff; /* Force white text */
+  margin-top: 10px;
+}
+
+
+/* Hover Effect */
+.experience-item:hover {
+  transform: translateY(-10px);
+  border-color: #facc15;
+  /* Darken slightly more on hover for better feedback in light mode */
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+
+/* If your dark mode uses a specific class (like .dark-mode),
+   you can keep the white glass for that specifically: */
+[data-theme='dark'] .experience-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- Portfolio Projects --- */
+.project {
+  margin-top: 300px; /* Adjust this number until the title stays hidden long enough */
+    padding-top: 100px;
+    min-height: 100vh;
+  background-color: #080836;
+  text-align: center;
+}
+
+
+.project h2 {
+   font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: var(--text-color);
+  text-align: center;
+}
+  
+
+
+.project-card {
+  display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;      /* Crucial for the cards to sit correctly */
+    gap: 15px;
+    padding: 50px 0;
+}
+
+
+.card {
+  width: 100px;         /* Adjust based on your image size */
+    height: 300px;        /* Adjust based on your design */
+    transition: transform 0.3s ease;
+}
+
+
+/* The Expanding Logic */
+.card:hover {
+  transform: translateY(-20px); /* Lift card on hover for a nice effect */
+}
+
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+
+/* Overlay and Popup Text */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+
+.card:hover .card-overlay {
+  opacity: 1;
+}
+
+
+.card h3 {
+  color: white;
+  margin: 0;
+  font-size: 1.2rem;
+  transform: translateY(20px);
+  transition: transform 0.5s ease;
+}
+
+
+/* The "View Activity" Popup Button */
+.view-btn {
+  background: #facc15;
+  color: black;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-top: 10px;
+  align-self: flex-start;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease 0.2s; /* Delayed appearance */
+}
+
+
+.card:hover h3 {
+  transform: translateY(0);
+}
+
+
+.card:hover .view-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.contact {
+  background-color: #0a0a0c;
+  padding: 100px 10%;
+  color: white;
+}
+
+
+.contact-card-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+.form-side p {
+  margin-bottom: 30px;
+  color: #a0a0a0;
+}
+
+
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+
+/* When the field is focused */
+input:focus, textarea:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.2);
+}
+
+
+/* Red border when JS detects it's empty */
+input.error, textarea.error {
+  border-color: #ff4d4d;
+  background: rgba(255, 77, 77, 0.05);
+}
+
+
+#submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #facc15;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+#submit-btn:hover {
+  background: #eab308;
+  transform: translateY(-2px);
+}
+
+
+/* The Status/Reminder Message */
+#status {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+
+.error-msg { color: #ff4d4d; }
+.success-msg { color: #4ade80; }
+
+
+/* Shake Animation for empty inputs */
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+
+.map-container {
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+
+/* Initial hidden states for scroll animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+/* This class will be added via JS when scrolling */
+.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Refined About Section for better scroll visibility */
+.about-photo-wrapper {
+  transition: transform 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+
+
+/* --- Mobile Optimization (Responsive Design) --- */
+
+@media (max-width: 992px) {
+  /* Stack the Home Section Content */
+  .home-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 80px;
+  }
+
+  .text-group {
+    grid-column: 1;
+    text-align: center;
+  }
+
+  .text-group h1 {
+    font-size: 2.5rem;
+  }
+
+  /* Stack About Section */
+  .about-page-layout {
+    grid-template-columns: 1fr;
+    padding: 60px 5%;
+    text-align: center;
+  }
+
+  .about-photo-wrapper {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .about-text-side {
+    padding-left: 0;
+    padding-top: 30px;
+    align-items: center;
+  }
+
+  .about-divider {
+    margin: 0 auto 30px auto;
+  }
+
+  /* Education Section horizontal scroll or stack */
+  .edu-timeline {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .edu-item {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Projects Section Grid instead of expanding cards */
+  /* Expanding cards don't work well on touch screens */
+  .project-card {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+
+  .card {
+    height: 300px;
+    flex: none;
+  }
+
+  .card:hover {
+    flex: none; /* Disable expansion on mobile */
+  }
+
+  .card-overlay {
+    opacity: 1; /* Keep text visible on mobile since there is no hover */
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  }
+
+
+
+  
+  /* Contact Section */
+  .contact-card-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Hide Navbar Links and use a simpler layout or just stack them */
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    font-size: 0.8rem;
+  }
+
+  .text-group h1 {
+    font-size: 2rem;
+  }
+
+  .typing-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* Force sections to be visible regardless of other settings */
+.experience-section, .project {
+    display: block !important;
+    visibility: visible !important;
+    min-height: 500px; 
+    background-color: #0b0c10;
+    position: relative; /* Add this to help GSAP calculate the trigger point */
+}
+
+
+/* Ensure children aren't permanently transparent */
+.experience-item, .project-card, .card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* Container for the cards */
+.project-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    height: 500px; /* Adjust height as needed */
+    margin: 0 auto;
+    gap: 10px;
+    padding: 20px;
+}
+
+/* Base Card Style */
+.card {
+    position: relative;
+    flex: 1; /* All cards start with equal width */
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.25, 0.4, 0.45, 1.4); /* Bouncy smooth transition */
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Expanding Hover Effect */
+.card:hover {
+    flex: 5; /* This makes the hovered card much wider */
+    border-color: #ffcc00;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the card area */
+    transition: transform 0.5s ease;
+}
+
+/* Overlay Styling */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+/* Show text only when expanded */
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.view-btn {
+    background: #ffcc00;
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+
+
+.experience-section {
+    background-color: #0b0c10; /* Make sure this is your primary dark color */
+    padding-bottom: 250px;    /* This extends the color downwards */
+    margin-bottom: 0;         /* CRITICAL: Remove any margin here */
+}
+
+.project {
+    background-color: #0b0c10; /* Must match the experience background */
+    margin-top: 0;            /* CRITICAL: Remove margin that shows the gap */
+    padding-top: 50px;        /* Internal spacing for the Portfolio title */
+    min-height: 100vh;        /* Keeps the project section tall */
+}
+
+/* Check your body to ensure it's not adding weird gaps */
+body {
+    background-color: #0b0c10;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Mirror class to flip the image horizontally */
+.mirror-joker {
+    transform: scaleX(-1);
+}
+
+/* Ensure that if you have a hover effect on the card, 
+   the mirror effect stays active */
+.card:hover .mirror-joker {
+    transform: scaleX(-1) scale(1.05); /* Keeps it flipped while zooming slightly */
+}
+
+
+.footer {
+    background-color: #001f3f; /* Deep Navy Blue */
+    color: #ffffff;
+    padding: 60px 20px; /* Extra padding for a premium feel */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    width: 100%;
+}
+
+.footer-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px; /* Starting width */
+    height: 50px;
+    padding: 0 15px;
+    background: white;
+    color: rgb(8, 29, 75);
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    overflow: hidden; /* Hides the text initially */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+}
+
+.social-btn span {
+    width: 0;
+    opacity: 0;
+    margin-left: 0;
+    transition: all 0.4s ease;
+}
+
+/* Hover States */
+.social-btn:hover {
+    width: 150px; /* Expanded width */
+    color: white;
+}
+
+.social-btn:hover span {
+    width: auto;
+    opacity: 1;
+    margin-left: 10px;
+}
+
+/* Specific Colors & Glows */
+.social-btn.github:hover {
+    background-color: #333;
+    box-shadow: 0 0 20px rgba(51, 51, 51, 0.6);
+}
+
+.social-btn.vercel:hover {
+    background-color: #333;
+    box-shadow: 0 0 20px rgba(62, 90, 139, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
